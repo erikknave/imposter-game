@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Language, GameState } from '../types';
 import { UI_STRINGS } from '../constants';
+import { AdBanner } from './AdBanner';
 
 interface FinalResultsProps {
   lang: Language;
@@ -89,6 +90,8 @@ export const FinalResults: React.FC<FinalResultsProps> = ({ lang, state, onNewGa
           {t.main_menu}
         </button>
       </div>
+
+      <AdBanner className="mt-12" />
     </main>
   );
 };

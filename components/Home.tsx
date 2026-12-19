@@ -1,6 +1,7 @@
 import React from 'react';
 import { Language } from '../types';
 import { UI_STRINGS } from '../constants';
+import { AdBanner } from './AdBanner';
 
 interface HomeProps {
   lang: Language;
@@ -104,7 +105,12 @@ export const Home: React.FC<HomeProps> = ({ lang, onStart, onHowTo, onLanguageCh
         <div className="text-white/30 text-[9px] uppercase tracking-[0.2em] font-medium leading-relaxed">
           Anton and Erik Studios
         </div>
+        <a href="/privacy" className="block text-white/40 text-[10px] underline pt-2 hover:text-white/70">
+          Privacy Policy
+        </a>
       </footer>
+
+      <AdBanner className="mt-10" />
 
       {/* Visually Hidden SEO Content Section for Search Engines */}
       <section className="sr-only">

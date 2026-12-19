@@ -3,6 +3,11 @@ import { Category, WordEntry, Language } from './types';
 
 export const GA_MEASUREMENT_ID = 'G-PGBY9FMTB5';
 
+// Google AdSense – byt ut mot ditt eget publisher-ID från AdSense (börjar med "ca-pub-")
+export const ADSENSE_CLIENT = 'ca-pub-2486372865262079';
+// Annonsenhetens ID (data-ad-slot) från AdSense → Annonser → Efter annonsenhet
+export const ADSENSE_SLOT = '0000000000';
+
 export const WORD_LIST: Record<Language, Record<string, WordEntry[]>> = {
   [Language.EN]: {
     [Category.GENERAL]: [

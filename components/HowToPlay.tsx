@@ -1,6 +1,7 @@
 import React from 'react';
 import { Language } from '../types';
 import { UI_STRINGS } from '../constants';
+import { AdBanner } from './AdBanner';
 
 interface HowToPlayProps {
   lang: Language;
@@ -32,6 +33,8 @@ export const HowToPlay: React.FC<HowToPlayProps> = ({ lang, onBack }) => {
           <p className="text-indigo-100/80">{t.how_step3_desc}</p>
         </article>
       </div>
+
+      <AdBanner className="mt-8" />
     </main>
   );
 };

@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "deploy": "npm run build && wrangler pages deploy dist"
+    "deploy": "npm run build && wrangler pages deploy dist",
+    "build:review": "vite build --mode review --outDir dist-review"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.18",

@@ -1,11 +1,7 @@
-# Handle SPA routing for localized paths
-/sv/* /index.html 200
-/fr/* /index.html 200
-/es/* /index.html 200
-/de/* /index.html 200
-/hi/* /index.html 200
-/ru/* /index.html 200
-/zh/* /index.html 200
-
-# Catch-all for other paths
-/* /index.html 200
+# Legacy language and policy URLs. Localized game pages are static files.
+/en / 301
+/en/ / 301
+/zh-cn /zh/ 301
+/zh-cn/ /zh/ 301
+/privacy /privacy/ 301
+/privacy.html /privacy/ 301

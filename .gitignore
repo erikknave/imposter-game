@@ -25,3 +25,6 @@ dist-ssr
 
 # Temporary files
 tmp/
+
+/dist-review/
+/.wrangler/

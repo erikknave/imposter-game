@@ -1,5 +1,5 @@
 import React, { useMemo, useState, useEffect } from 'react';
-import ReactGA from 'react-ga4';
+import { analytics, enableAnalytics } from './site/analytics';
 import { GameScreen } from './types';
 import { UI_STRINGS, UI_ICONS, GA_MEASUREMENT_ID } from './constants';
 import { useGameState } from './hooks/useGameState';
@@ -16,11 +16,11 @@ export default function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
-    ReactGA.initialize(GA_MEASUREMENT_ID);
+    enableAnalytics(GA_MEASUREMENT_ID);
   }, []);
 
   useEffect(() => {
-    ReactGA.send({ 
+    analytics.send({
       hitType: "pageview", 
       page: `/${state.screen.toLowerCase()}`,
       title: `Screen: ${state.screen}`,
@@ -31,7 +31,7 @@ export default function App() {
   const t = UI_STRINGS[state.settings.language];
 
   const handleNewWord = () => {
-    ReactGA.event({
+    analytics.event({
       category: 'Menu',
       action: 'New Word',
       label: state.settings.language
@@ -41,7 +41,7 @@ export default function App() {
   };
 
   const handleNewGame = () => {
-    ReactGA.event({
+    analytics.event({
       category: 'Menu',
       action: 'New Game',
       label: state.settings.language
@@ -119,7 +119,7 @@ export default function App() {
   }, [state, handleLanguageChange, initGame, handleRevealNext, setScreen]);
 
   return (
-    <div className="min-h-screen relative">
+    <div className="min-h-screen relative" data-game-screen={state.screen}>
       <SEO language={state.settings.language} />
       
       {[GameScreen.REVEAL, GameScreen.DISCUSSION, GameScreen.RESULTS].includes(state.screen) && (

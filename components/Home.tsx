@@ -112,34 +112,6 @@ export const Home: React.FC<HomeProps> = ({ lang, onStart, onHowTo, onLanguageCh
 
       <AdBanner className="mt-10" />
 
-      {/* Visually Hidden SEO Content Section for Search Engines */}
-      <section className="sr-only">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 mb-8">
-          <div>
-            <h2>{t.how_step1_title}</h2>
-            <p>{t.how_step1_desc}</p>
-          </div>
-          <div>
-            <h2>{t.how_step2_title}</h2>
-            <p>{t.how_step2_desc}</p>
-          </div>
-          <div>
-            <h2>{t.how_step3_title}</h2>
-            <p>{t.how_step3_desc}</p>
-          </div>
-        </div>
-        
-        <div className="space-y-4">
-          <p>
-            {t.game_title} is a {t.sub_title} designed for "Pass and Play" with friends. 
-            Discover the hidden imposter using subtle clues and social deduction. This party game is perfect for groups who love word guessing and identifying the odd one out.
-          </p>
-          <p>
-            Whether you are at a party, traveling, or just hanging out, {t.game_title} offers an engaging experience across multiple languages including English, Swedish, French, and Chinese.
-            Challenge your friends, sharpen your intuition, and enjoy this modern take on classic social deduction mechanics.
-          </p>
-        </div>
-      </section>
     </main>
   );
 };

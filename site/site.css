@@ -1,0 +1,50 @@
+.site-content, .site-header, .site-footer {
+  box-sizing: border-box;
+  width: min(100% - 2rem, 46rem);
+  margin-inline: auto;
+  color: #e0e7ff;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.site-header, .site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .25rem 1.5rem;
+  padding-block: 1rem;
+  font-size: .875rem;
+}
+.site-header { border-bottom: 1px solid #ffffff24; justify-content: space-between; }
+.site-footer { border-top: 1px solid #ffffff24; margin-top: 3rem; padding-bottom: 2rem; }
+.site-nav { display: flex; flex-wrap: wrap; gap: .125rem 1rem; }
+.site-nav a, .site-header > a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.site-content { padding-block: 1.5rem 0; overflow-wrap: anywhere; }
+.site-content h1, .site-content h2 { color: #fff; font-family: Fredoka, system-ui, sans-serif; font-weight: 600; line-height: 1.2; }
+.site-content h1 { font-size: clamp(2rem, 7vw, 3.25rem); margin-block: .5rem 1rem; }
+.site-content h2 { font-size: clamp(1.35rem, 4vw, 1.8rem); margin-block: 2rem .65rem; }
+.site-content > section:first-child > h2 { margin-top: 0; }
+.site-content p, .site-content li, .site-content dd { margin-block: 0 .85rem; }
+.site-content ol { list-style: decimal; padding-inline-start: 1.65rem; }
+.site-content dt { font-weight: 700; color: #fff; }
+.site-content dd { padding-inline-start: 1rem; }
+.site-content a, .site-footer a, .site-header a { color: #c7d2fe; text-decoration: underline; text-underline-offset: .2em; }
+.site-header > a { color: #fff; font-weight: 700; }
+.site-nav [aria-current="page"] { color: #fff; font-weight: 700; }
+.site-content a:focus-visible, .site-header a:focus-visible, .site-footer a:focus-visible {
+  outline: 2px solid #fef08a;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+#root:has([data-game-screen]:not([data-game-screen="HOME"])) ~ .game-resource { display: none; }
+
+#root > [data-game-screen="HOME"] { min-height: 0; }
+
+@media (max-width: 420px) {
+  #root nav[aria-label="Language selection"] {
+    max-width: calc(100% - 1rem);
+    gap: .125rem;
+  }
+  #root nav[aria-label="Language selection"] button { padding-inline: .5rem; }
+}
+
+.site-content { user-select: text; }

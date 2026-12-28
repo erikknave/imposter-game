@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
-import ReactGA from 'react-ga4';
+import { analytics } from '../site/analytics';
+import { gamePath } from '../site/locale';
 import { GameState, GameSettings, Category, Language, Player, WordEntry, GameScreen } from '../types';
 import { WORD_LIST, UI_STRINGS } from '../constants';
 
@@ -105,8 +106,7 @@ export function useGameState() {
 
     // If we have a path lang, make sure it's in the URL
     if (initialLang) {
-      const path = initialLang === Language.ZH ? 'zh' : (initialLang === Language.EN ? '' : initialLang);
-      const expectedPath = path ? `/${path}` : '/';
+      const expectedPath = gamePath(initialLang);
       
       if (window.location.pathname !== expectedPath) {
         window.history.replaceState(null, '', expectedPath + window.location.search);
@@ -148,15 +148,14 @@ export function useGameState() {
 
   const handleLanguageChange = useCallback((l: Language) => {
     // Track language change event
-    ReactGA.event({
+    analytics.event({
       category: 'User',
       action: 'Change Language',
       label: l
     });
 
     // Update URL path for deep linking
-    const path = l === Language.ZH ? 'zh' : (l === Language.EN ? '' : l);
-    const newPath = path ? `/${path}` : '/';
+    const newPath = gamePath(l);
     
     if (window.location.pathname !== newPath) {
       window.history.pushState(null, '', newPath + window.location.search);
@@ -252,7 +251,7 @@ export function useGameState() {
       saveToLocalStorage(settings, newHistory);
 
       // Track game start event
-      ReactGA.event({
+      analytics.event({
         category: 'Game',
         action: 'Start Game',
         label: `${settings.language} | ${settings.playerCount} players`,

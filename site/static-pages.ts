@@ -94,7 +94,7 @@ function gameDocument(template: string, language: Language): string {
   <footer class="site-footer game-resource" lang="en">${nav(secondary, 'Site links')}</footer>`);
 }
 
-function articleDocument(root: string, page: Page, styles: string): string {
+function articleDocument(root: string, page: Page, styles: string, privacyScript: string): string {
   const [slug, title, description] = page;
   const isError = slug === '404';
   const content = readFileSync(join(root, 'site/content', `${slug}.html`), 'utf8');
@@ -107,6 +107,7 @@ function articleDocument(root: string, page: Page, styles: string): string {
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#4f46e5">
   ${styles}
+  ${slug === 'privacy' ? `<script type="module" src="${privacyScript}"></script>` : ''}
 </head>
 <body class="bg-gradient-mesh text-white min-h-screen">
   <header class="site-header">
@@ -135,7 +136,7 @@ ${entries}
 
 export function staticPages(): Plugin {
   let root: string;
-  let isReview: boolean;
+  let adsEnabled: boolean;
   let isDev: boolean;
 
   return {
@@ -143,7 +144,7 @@ export function staticPages(): Plugin {
     configResolved(config) {
       root = config.root;
       isDev = config.command === 'serve';
-      isReview = config.mode === 'review';
+      adsEnabled = !isDev && config.mode !== 'review' && config.env.VITE_ADSENSE_CMP_READY === 'true';
     },
     configureServer(server) {
       server.middlewares.use((request, response, next) => {
@@ -154,13 +155,13 @@ export function staticPages(): Plugin {
           return;
         }
         response.setHeader('Content-Type', path === '/sitemap.xml' ? 'application/xml; charset=utf-8' : 'text/html; charset=utf-8');
-        response.end(page ? articleDocument(root, page, '<link rel="stylesheet" href="/index.css">') : sitemap());
+        response.end(page ? articleDocument(root, page, '<link rel="stylesheet" href="/index.css">', '/site/privacy-controls.ts') : sitemap());
       });
     },
     transformIndexHtml: {
       order: 'post',
       handler(html, context) {
-        const template = isDev || isReview
+        const template = !adsEnabled
           ? html.replace(/<!-- production-ads:start -->[\s\S]*?<!-- production-ads:end -->/, '')
           : html;
         // Keep the template markers for the build hook, which writes all locales
@@ -171,10 +172,15 @@ export function staticPages(): Plugin {
         return gameDocument(template, language || Language.EN);
       },
     },
-    writeBundle(options) {
+    writeBundle(options, bundle) {
       const out = resolve(root, options.dir || 'dist');
       const template = readFileSync(join(out, 'index.html'), 'utf8');
       const styles = template.match(/<link\b[^>]*\brel="stylesheet"[^>]*>/g)?.join('\n  ');
+      const privacyEntry = Object.values(bundle).find(
+        item => item.type === 'chunk' && item.isEntry && item.name === 'privacyControls',
+      );
+      if (!privacyEntry) throw new Error('Missing privacy choices entry');
+      const privacyScript = `/${privacyEntry.fileName}`;
       if (!styles || !template.includes('<!-- game-metadata:start -->') || !template.includes('<!-- game-content:start -->')) {
         throw new Error('The Vite game template is missing its stylesheet or static page markers');
       }
@@ -189,9 +195,9 @@ export function staticPages(): Plugin {
         write(`.${gamePath(language)}index.html`, gameDocument(template, language));
       }
       for (const page of pages) {
-        write(`${page[0]}/index.html`, articleDocument(root, page, styles));
+        write(`${page[0]}/index.html`, articleDocument(root, page, styles, privacyScript));
       }
-      write('404.html', articleDocument(root, errorPage, styles));
+      write('404.html', articleDocument(root, errorPage, styles, privacyScript));
       write('sitemap.xml', sitemap());
     },
   };

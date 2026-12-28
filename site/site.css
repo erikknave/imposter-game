@@ -48,3 +48,14 @@
 }
 
 .site-content { user-select: text; }
+
+.privacy-controls { margin-block: 1rem; }
+.privacy-controls button {
+  min-height: 2.75rem;
+  margin: 0 .4rem .5rem 0;
+  padding-inline: .75rem;
+  border: 1px solid #c7d2fe;
+  border-radius: .5rem;
+  cursor: pointer;
+}
+.privacy-controls button:focus-visible { outline: 2px solid #fef08a; outline-offset: 3px; }

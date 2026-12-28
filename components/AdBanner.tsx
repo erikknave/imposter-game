@@ -5,7 +5,8 @@ declare global {
   interface Window { adsbygoogle?: unknown[] }
 }
 
-const isConfigured = ADSENSE_SLOT !== '0000000000';
+const isConfigured = !import.meta.env.DEV && import.meta.env.MODE !== 'review'
+  && import.meta.env.VITE_ADSENSE_CMP_READY === 'true' && ADSENSE_SLOT !== '0000000000';
 
 /** En responsiv reklamruta från Google AdSense. Visas bara när ID:n är ifyllda. */
 export const AdBanner: React.FC<{ className?: string }> = ({ className = '' }) => {

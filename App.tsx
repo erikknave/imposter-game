@@ -16,7 +16,7 @@ export default function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
-    enableAnalytics(GA_MEASUREMENT_ID);
+    return enableAnalytics(GA_MEASUREMENT_ID);
   }, []);
 
   useEffect(() => {

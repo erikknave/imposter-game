@@ -9,6 +9,14 @@ export default defineConfig({
     port: 3000,
     host: '0.0.0.0',
   },
+  build: {
+    rollupOptions: {
+      input: {
+        index: path.resolve(__dirname, "index.html"),
+        privacyControls: path.resolve(__dirname, "site/privacy-controls.ts"),
+      },
+    },
+  },
   plugins: [
     react(),
     tailwindcss(),
